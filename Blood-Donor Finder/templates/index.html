@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Donor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">🩸 Quick Donor</div>
+    <div class="links">
+      <a href="/">Home</a>
+      <a href="/register">Register</a>
+      <a href="/find">Find Donor</a>
+      <a href="/donors">All Donors</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Quick Donor</h1>
+    <p>Find blood donors quickly by blood group and city.</p>
+
+    <div class="btn-group">
+      <a class="btn" href="/find">Find Donor</a>
+      <a class="btn outline" href="/register">Register Donor</a>
+    </div>
+
+    <p class="count">Total Registered Donors: <b>{{ total }}</b></p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | Quick Donor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">🩸 Quick Donor</div>
+    <div class="links">
+      <a href="/">Home</a>
+      <a href="/register">Register</a>
+      <a href="/find">Find Donor</a>
+      <a href="/donors">All Donors</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2>Register Donor</h2>
+
+    <form class="form" method="POST">
+      <label>Name</label>
+      <input type="text" name="name" required>
+
+      <label>Blood Group</label>
+      <select name="blood_group" required>
+        <option value="">Select</option>
+        <option>A+</option><option>A-</option>
+        <option>B+</option><option>B-</option>
+        <option>O+</option><option>O-</option>
+        <option>AB+</option><option>AB-</option>
+      </select>
+
+      <label>City</label>
+      <input type="text" name="city" required>
+
+      <label>Mobile Number</label>
+      <input type="text" name="mobile" required>
+
+      <button class="btn full" type="submit">Register</button>
+    </form>
+  </div>
+
+</body>
+</html>

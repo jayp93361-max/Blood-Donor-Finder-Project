@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donors | Quick Donor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">🩸 Quick Donor</div>
+    <div class="links">
+      <a href="/">Home</a>
+      <a href="/register">Register</a>
+      <a href="/find">Find Donor</a>
+      <a href="/donors">All Donors</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    {% if search %}
+      <h2>Search Results</h2>
+    {% else %}
+      <h2>All Donors</h2>
+    {% endif %}
+
+    {% if donors|length == 0 %}
+      <p>No donors found.</p>
+    {% else %}
+      <table class="table">
+        <tr>
+          <th>Name</th>
+          <th>Blood Group</th>
+          <th>City</th>
+          <th>Mobile</th>
+        </tr>
+
+        {% for d in donors %}
+        <tr>
+          <td>{{ d.name }}</td>
+          <td>{{ d.blood_group }}</td>
+          <td>{{ d.city }}</td>
+          <td>
+            <a href="tel:{{ d.mobile }}">{{ d.mobile }}</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    {% endif %}
+  </div>
+
+</body>
+</html>
